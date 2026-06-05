@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Just for Yangky</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --black:#0a0a0a;
+    --charcoal:#1a1a1a;
+    --dark:#2a2a2a;
+    --pink:#e8789a;
+    --pink-light:#f4a7be;
+    --pink-pale:#fde8ef;
+    --pink-deep:#c85a7a;
+    --white:#ffffff;
+    --off-white:#fdf8fa;
+    --gray:#888;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--black);
+    color:var(--white);
+    overflow-x:hidden;
+  }
+
+  /* HEARTS */
+  #hearts-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+  .heart{
+    position:absolute;bottom:-60px;
+    font-size:16px;
+    opacity:0.06;
+    animation:floatHeart linear infinite;
+    user-select:none;
+  }
+  @keyframes floatHeart{
+    0%{transform:translateY(0) scale(1) rotate(-10deg);opacity:0.06}
+    50%{opacity:0.1;transform:translateY(-50vh) scale(1.1) rotate(10deg)}
+    100%{transform:translateY(-105vh) scale(0.9) rotate(-5deg);opacity:0}
+  }
+
+  section{position:relative;z-index:1}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;width:100%;z-index:100;
+    padding:18px 40px;
+    display:flex;justify-content:space-between;align-items:center;
+    background:rgba(10,10,10,0.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(232,120,154,0.15);
+  }
+  nav .logo{
+    font-family:'Playfair Display',serif;
+    font-size:18px;color:var(--pink-light);
+  }
+  nav .nav-links{display:flex;gap:28px}
+  nav .nav-links a{
+    font-size:13px;color:rgba(255,255,255,0.55);
+    text-decoration:none;letter-spacing:0.04em;
+    transition:color .2s;
+  }
+  nav .nav-links a:hover{color:var(--pink-light)}
+
+  /* HERO */
+  #hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    text-align:center;
+    padding:120px 24px 80px;
+    background:radial-gradient(ellipse at 50% 60%, rgba(200,90,122,0.12) 0%, transparent 65%);
+  }
+  .hero-eyebrow{
+    font-size:12px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--pink);margin-bottom:24px;
+    opacity:0;animation:fadeUp .8s .2s forwards;
+  }
+  .hero-name{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(52px,10vw,96px);
+    font-weight:600;line-height:1.05;
+    background:linear-gradient(135deg,#ffffff 30%,var(--pink-light) 70%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+    margin-bottom:28px;
+    opacity:0;animation:fadeUp .8s .4s forwards;
+  }
+  .hero-sub{
+    font-size:clamp(16px,2.5vw,22px);
+    color:rgba(255,255,255,0.62);
+    font-weight:300;max-width:480px;
+    line-height:1.6;margin-bottom:48px;
+    opacity:0;animation:fadeUp .8s .6s forwards;
+  }
+  .hero-sub em{
+    font-style:italic;color:var(--pink-light);font-weight:400;
+  }
+  .cta-btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 36px;border-radius:100px;
+    background:linear-gradient(135deg,var(--pink-deep),var(--pink));
+    color:#fff;font-size:15px;font-weight:500;
+    text-decoration:none;border:none;cursor:pointer;
+    letter-spacing:0.02em;
+    box-shadow:0 0 32px rgba(200,90,122,0.35);
+    transition:transform .2s,box-shadow .2s;
+    opacity:0;animation:fadeUp .8s .8s forwards;
+  }
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 0 48px rgba(200,90,122,0.5)}
+  .cta-btn:active{transform:translateY(0)}
+
+  /* SECTION SHARED */
+  .section-inner{max-width:900px;margin:0 auto;padding:100px 24px}
+  .section-label{
+    font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--pink);margin-bottom:16px;
+  }
+  .section-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(28px,5vw,44px);
+    font-weight:600;line-height:1.15;
+    color:#fff;margin-bottom:12px;
+  }
+  .section-title em{color:var(--pink-light);font-style:italic}
+  .section-desc{
+    font-size:16px;color:rgba(255,255,255,0.5);
+    font-weight:300;max-width:500px;line-height:1.7;
+    margin-bottom:56px;
+  }
+
+  /* TRAITS - REPLACED with 3 new ones */
+  #traits{background:var(--charcoal)}
+  .traits-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:20px;
+  }
+  .trait-card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(232,120,154,0.18);
+    border-radius:20px;
+    padding:36px 28px;
+    text-align:center;
+    transition:transform .25s,border-color .25s,background .25s;
+    cursor:default;
+  }
+  .trait-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(232,120,154,0.5);
+    background:rgba(232,120,154,0.07);
+  }
+  .trait-icon{
+    font-size:38px;margin-bottom:20px;
+    display:block;
+    filter:drop-shadow(0 0 12px rgba(232,120,154,0.4));
+  }
+  .trait-name{
+    font-family:'Playfair Display',serif;
+    font-size:20px;font-weight:600;color:#fff;margin-bottom:10px;
+  }
+  .trait-desc{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.6}
+
+  /* MEMORY */
+  #memory{background:var(--black)}
+  .memory-layout{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  }
+  @media(max-width:640px){.memory-layout{grid-template-columns:1fr}}
+  .polaroid{
+    background:#fff;
+    padding:16px 16px 48px;
+    border-radius:4px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 0 1px rgba(255,255,255,0.08);
+    transform:rotate(-2deg);
+    transition:transform .3s;
+    max-width:300px;
+    margin:0 auto;
+  }
+  .polaroid:hover{transform:rotate(0deg) scale(1.02)}
+  .polaroid-img{
+    width:100%;aspect-ratio:1;
+    background:#e8e0e4;
+    border-radius:2px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .polaroid-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .polaroid-caption{
+    text-align:center;margin-top:14px;
+    font-family:'Playfair Display',serif;
+    font-size:13px;color:#555;font-style:italic;
+  }
+  .memory-text{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(18px,3vw,26px);
+    line-height:1.7;color:rgba(255,255,255,0.88);
+    font-style:italic;
+  }
+  .memory-text::before{
+    content:'\201C';font-size:80px;
+    color:var(--pink);
+    display:block;line-height:0.6;margin-bottom:24px;
+    font-family:'Playfair Display',serif;
+  }
+
+  /* SONG */
+  #song{background:var(--charcoal)}
+  .song-card{
+    max-width:480px;
+    background:linear-gradient(145deg,rgba(200,90,122,0.15),rgba(10,10,10,0.6));
+    border:1px solid rgba(232,120,154,0.25);
+    border-radius:24px;
+    padding:32px;
+    display:flex;align-items:center;gap:24px;
+    margin:0 auto;
+  }
+  .album-art{
+    width:80px;height:80px;flex-shrink:0;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--pink-deep),#7a2a4a);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(200,90,122,0.4);
+  }
+  .album-art svg{opacity:0.9}
+  .song-info{flex:1;min-width:0}
+  .song-now{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--pink);margin-bottom:6px}
+  .song-title{
+    font-family:'Playfair Display',serif;
+    font-size:18px;color:#fff;margin-bottom:4px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .song-artist{font-size:13px;color:rgba(255,255,255,0.45)}
+  .song-bar{
+    height:3px;background:rgba(255,255,255,0.1);
+    border-radius:2px;margin:14px 0 10px;
+  }
+  .song-bar-fill{
+    height:100%;width:38%;
+    background:linear-gradient(90deg,var(--pink-deep),var(--pink-light));
+    border-radius:2px;position:relative;
+  }
+  .song-bar-fill::after{
+    content:'';position:absolute;right:-4px;top:-3px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--pink-light);
+  }
+  .song-times{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.35)}
+  .play-btn{
+    width:48px;height:48px;flex-shrink:0;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--pink-deep),var(--pink));
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;border:none;
+    box-shadow:0 0 20px rgba(200,90,122,0.5);
+    transition:transform .15s,box-shadow .15s;
+  }
+  .play-btn:hover{transform:scale(1.08);box-shadow:0 0 30px rgba(200,90,122,0.7)}
+  .play-btn:active{transform:scale(0.96)}
+  .play-btn svg{margin-left:3px}
+
+  /* QUESTION */
+  #question{background:var(--black)}
+  .q-center{text-align:center;max-width:600px;margin:0 auto}
+  .q-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+  .q-btn{
+    padding:16px 28px;border-radius:100px;
+    font-size:15px;font-weight:500;cursor:pointer;
+    border:1.5px solid rgba(232,120,154,0.4);
+    background:transparent;color:#fff;
+    transition:all .2s;letter-spacing:0.01em;
+    font-family:'DM Sans',sans-serif;
+  }
+  .q-btn.yes{
+    background:linear-gradient(135deg,var(--pink-deep),var(--pink));
+    border-color:transparent;
+    box-shadow:0 0 24px rgba(200,90,122,0.3);
+  }
+  .q-btn:hover{transform:translateY(-2px)}
+  .q-btn.yes:hover{box-shadow:0 0 36px rgba(200,90,122,0.5)}
+  .q-reply{
+    min-height:48px;
+    font-family:'Playfair Display',serif;
+    font-size:22px;font-style:italic;
+    color:var(--pink-light);
+    opacity:0;transform:translateY(12px);
+    transition:all .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .q-reply.show{opacity:1;transform:translateY(0)}
+
+  /* FOOTER */
+  footer{
+    text-align:center;padding:48px 24px 36px;
+    background:var(--charcoal);
+    border-top:1px solid rgba(232,120,154,0.1);
+    font-size:13px;color:rgba(255,255,255,0.3);
+    letter-spacing:0.06em;
+  }
+  footer span{color:var(--pink);margin:0 4px}
+
+  /* DIVIDER */
+  .pink-line{
+    width:40px;height:2px;background:var(--pink);
+    border-radius:2px;margin-bottom:40px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(24px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="hearts-bg"></div>
+
+<nav>
+  <div class="logo">♡ just for Yangky</div>
+  <div class="nav-links">
+    <a href="#traits">Why you</a>
+    <a href="#memory">Memory</a>
+    <a href="#song">Song</a>
+    <a href="#question">A question</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">a little something</p>
+  <h1 class="hero-name">Yangky</h1>
+  <p class="hero-sub">You make <em>ordinary days</em> feel special.</p>
+  <a class="cta-btn" href="#traits">A little something for you →</a>
+</section>
+
+<!-- TRAITS - NEW 3 CARDS (replaced kindness/laugh/mind) -->
+<section id="traits">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">why you stand out</p>
+      <h2 class="section-title">Things I quietly <em>adore</em> about you</h2>
+      <p class="section-desc">There are so many things that make you different from everyone else. Here are just a few.</p>
+    </div>
+    
+    </div>
+  </div>
+</section>
+
+<!-- MEMORY - with photo placeholder and your exact text -->
+<section id="memory">
+  <div class="section-inner">
+    <div class="memory-layout">
+      <div class="reveal" style="display:flex;justify-content:center">
+        <div class="polaroid">
+          <div class="polaroid-img">
+            <!-- REPLACE THE SRC WITH YOUR ACTUAL IMAGE PATH -->
+            <img src="[INSERT YANGKY PHOTO PATH HERE]" alt="Yangky's photo">
+          </div>
+          <div class="polaroid-caption">that moment 🤍</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="section-label">a memory</p>
+        <div class="pink-line"></div>
+        <p class="memory-text">hindi ko malilimutan yung sabunot mo sakin ansakit sa anit meow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SONG - SVT song -->
+<section id="song">
+  <div class="section-inner">
+    <div class="reveal" style="margin-bottom:48px">
+      <p class="section-label">the soundtrack</p>
+      <h2 class="section-title">A song that makes me<br>think of <em>you</em></h2>
+      <p class="section-desc">Every time this comes on, I think of you. No exception.</p>
+    </div>
+    <div class="song-card reveal">
+      <div class="album-art">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+      </div>
+      <div class="song-info">
+        <div class="song-now">Now playing</div>
+        <div class="song-title">SEVENTEEN - Our Dawn Is Hotter Than Day</div>
+        <div class="song-artist">for you · from me</div>
+        <div class="song-bar"><div class="song-bar-fill"></div></div>
+        <div class="song-times"><span>1:24</span><span>3:47</span></div>
+      </div>
+      <button class="play-btn" aria-label="Play">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTION -->
+<section id="question">
+  <div class="section-inner">
+    <div class="q-center reveal">
+      <p class="section-label">one last thing</p>
+      <h2 class="section-title" style="margin-bottom:16px">So… what do you think?</h2>
+      <p class="section-desc" style="margin:0 auto 48px;text-align:center">No pressure. Really. But also… maybe?</p>
+      <div class="q-btns">
+        <button class="q-btn yes" onclick="reply('yes')">Coffee sometime? ☕</button>
+        <button class="q-btn" onclick="reply('no')">Just being nice 😊</button>
+      </div>
+      <p class="q-reply" id="q-reply"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Made with <span>♥</span> just for Yangky &nbsp;·&nbsp; every word is true</p>
+</footer>
+
+<script>
+  // Hearts
+  const container = document.getElementById('hearts-bg');
+  const symbols = ['♥','♡','❤','💕'];
+  for(let i=0;i<22;i++){
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    h.style.left = Math.random()*100+'%';
+    h.style.fontSize = (12+Math.random()*14)+'px';
+    h.style.animationDuration = (12+Math.random()*18)+'s';
+    h.style.animationDelay = (Math.random()*20)+'s';
+    container.appendChild(h);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  // Play button toggle
+  let playing = false;
+  document.querySelector('.play-btn').addEventListener('click',function(){
+    playing = !playing;
+    this.innerHTML = playing
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="white"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="white" style="margin-left:3px"><polygon points="5,3 19,12 5,21"/></svg>';
+  });
+
+  // Reply
+  const replies = {
+    yes: "That honestly just made me smile so wide  Let's make it happen.",
+    no: "Still made my whole day — thank you for reading this "
+  };
+  function reply(type){
+    const el = document.getElementById('q-reply');
+    el.textContent = replies[type];
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+  }
+</script>
+</body>
+</html>
